@@ -14,3 +14,6 @@ __pycache__/
 # Runtime state, rewritten constantly by status.py
 .status-state.json
 .DS_Store
+
+# Audio fingerprint cache written by dedupe.py - regenerated on each run.
+.audio_envelopes.json

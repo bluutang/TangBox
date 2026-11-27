@@ -67,7 +67,7 @@ CHANNELS: dict[str, list[str]] = {
                        "Snoopy el astronauta Buscando vida en el espacio",
                        "El show de Snoopy", "Lago tranquilo", "Sapo y Sepo",
                        "El niño lobo y la fábrica del todo", "Pato y Ganso",
-                       "Shape Island"],
+                       "Shape Island", "La isla de las formas"],
     "NetflixJr":       ["La arana Lucas", "Pocoyo", "Octonautas"],
     "NetflixPequenos": ["Puffin Rock", "Sea of Love", "Trash Truck"],
     "BlocksUniverse":  ["Numberblocks", "Alphablocks", "Colourblocks"],

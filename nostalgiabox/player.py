@@ -243,6 +243,7 @@ def build_mpv_options(
         video_unscaled="no",
         cursor_autohide="always",
         osd_font_size=40,
+        input_ipc_server="/tmp/mpv.sock",
     )
     if audio_device:
         options["audio_device"] = audio_device
