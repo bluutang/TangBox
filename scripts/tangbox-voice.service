@@ -1,6 +1,6 @@
 [Unit]
 Description=TangBox Voice Assistant Bridge (Google Home / Sinric Pro)
-After=network-online.target tangbox.service
+After=network-online.target
 Wants=network-online.target
 
 [Service]
