@@ -9,10 +9,10 @@ What landed (all in this repo, pushed):
 
 **Checked over SSH, 2026-12-21 (read-only):**
 - Pi up 3 weeks 4 days; `tangbox` and `tangbox-voice` both active, voice enabled at boot, Sinric Pro WebSocket ping/pong every 5 min (~178 ms).
-- POWER button: not a bug. It is `standby` by design (see 2026-09-14 below). The value is right on the Pi, but the live `~/TangBox/config.yaml` still carries the old pre-reversal comment above `power_button` (comment-only drift vs `config.pi.yaml`; still not synced).
+- POWER button: not a bug. It is `standby` by design (see 2026-09-14 below). The value is right on the Pi, but the live `~/TangBox/config.yaml` carried the old pre-reversal comment above `power_button`. FIXED same day (Brian's OK): only those two comment blocks replaced with `config.pi.yaml`'s wording; parsed settings identical before/after; backup `~/TangBox/config.yaml.bak-2026-12-21`; services still active. Other live-vs-repo differences left alone on purpose (live has `assets_dir`, `start_channel: 7`, LED calls in the TV wake/standby commands, older Numberblocks comment).
 - Pete the Cat: not in the Pi library (`/media/tangbox`, no match). The staging drive `/Volumes/WD` is not mounted on Tangcito, so the cut files could not be seen. Google Sheet not checked.
 
-**Next:** (1) plug in the WD drive, finish Pete the Cat into the library and the Sheet per `docs/tangbox-media-library.md`; (2) on Brian's OK, copy the `power_button` comment from `config.pi.yaml` to the Pi's live config.
+**Next:** (1) plug in the WD drive, finish Pete the Cat into the library and the Sheet per `docs/tangbox-media-library.md`; (2) decide whether `config.pi.yaml` should pick up the live `start_channel: 7` and LED commands (the repo copy is behind the Pi there).
 
 ---
 
