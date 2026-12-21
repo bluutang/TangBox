@@ -1,3 +1,18 @@
+# Session Wrap — 2026-12-21 (catch-up, no new work)
+> Written by: Claude Code (Opus 5.5) · Scope: tang-box. Catch-up only: records five commits made since the 2026-09-14 wrap; nothing was built or run on the Pi today. The 2026-09-14 entry below still stands.
+
+What landed (all in this repo, pushed):
+- **Remote buttons fired twice** (a942553, 2026-10-26): input debouncing and repeat throttling in `nostalgiabox/input/keyboard.py`, settings in `config.pi.yaml`, tests in `tests/test_keyboard.py`.
+- **Google Home voice control** (19cfb39, fdaf784, 2026-10-26): `scripts/tangbox-voice-daemon.py` + `tangbox-voice.service` listen to Sinric Pro for "turn on/off TangBox", toggle standby by sending SIGUSR1 to the TangBox process, and report the remote's power state back. Debug logging is on. `scripts/set-led-state.sh` drives the LED.
+- **Service fix** (07d8971, 2026-11-29): `tangbox-voice.service` no longer waits on `tangbox.service` (that made a systemd ordering loop); `set-led-state.sh` made executable.
+- **Media tools** (5b3a9b2, 2026-11-27, Tangcito-only): `media-tools/pete-cut-and-label.py` cuts and downscales Pete the Cat to 540p into `/Volumes/WD/Tangbox/PrimeKids/Pete the Cat/_staging`; `shows.json` refreshed; Spanish "La isla de las formas" maps to Shape Island; the player opens an mpv control socket at `/tmp/mpv.sock`; two Flirc remote backups saved in `docs/`.
+
+**Not checked today:** whether the voice bridge is running on the Pi, whether Pete the Cat left `_staging` for the library (and the Google Sheet, per `docs/tangbox-media-library.md`), and whether the 2026-09-14 POWER-button finding below was ever fixed.
+
+**Next:** on Brian's say-so, SSH to the Pi and confirm `tangbox-voice` is active and the POWER button shuts down cleanly.
+
+---
+
 # Session Wrap — 2026-09-14
 
 > Written by: Claude Code (Sonnet 5) · Scope: tang-box
