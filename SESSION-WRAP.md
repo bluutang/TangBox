@@ -1,5 +1,7 @@
-# Session Wrap — 2026-12-21 (catch-up, no new work)
-> Written by: Claude Code (Opus 5.5) · Scope: tang-box. Catch-up only: records five commits made since the 2026-09-14 wrap; nothing was built or run on the Pi today. The 2026-09-14 entry below still stands.
+# Session Wrap — 2026-12-21 (Pi check, config sync, tests green)
+> Written by: Claude Code (Opus 5.5) · Scope: tang-box. Started as a catch-up of five Oct-Nov commits, then (Brian's OKs): Pi checked over SSH, live config comment fixed, `config.pi.yaml` synced to the Pi, pytest installed on Tangcito, 8 stale tests fixed (685 pass). The 2026-09-14 entry below still stands.
+
+**Start the next TangBox session here:** plug the WD drive into Tangcito, then finish Pete the Cat (cut files in `/Volumes/WD/Tangbox/PrimeKids/Pete the Cat/_staging`) into the Pi library and the Google Sheet, per `docs/tangbox-media-library.md`. Not on the Pi yet; Sheet not checked.
 
 What landed (all in this repo, pushed):
 - **Remote buttons fired twice** (a942553, 2026-10-26): input debouncing and repeat throttling in `nostalgiabox/input/keyboard.py`, settings in `config.pi.yaml`, tests in `tests/test_keyboard.py`.
