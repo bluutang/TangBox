@@ -12,6 +12,8 @@ What landed (all in this repo, pushed):
 - POWER button: not a bug. It is `standby` by design (see 2026-09-14 below). The value is right on the Pi, but the live `~/TangBox/config.yaml` carried the old pre-reversal comment above `power_button`. FIXED same day (Brian's OK): only those two comment blocks replaced with `config.pi.yaml`'s wording; parsed settings identical before/after; backup `~/TangBox/config.yaml.bak-2026-12-21`; services still active. Other live-vs-repo differences left alone on purpose (live has `assets_dir`, `start_channel: 7`, LED calls in the TV wake/standby commands, older Numberblocks comment).
 - Pete the Cat: not in the Pi library (`/media/tangbox`, no match). The staging drive `/Volumes/WD` is not mounted on Tangcito, so the cut files could not be seen. Google Sheet not checked.
 
+**Tests (2026-12-21):** pytest 9.2.0 installed into Tangcito's `.venv` with `uv pip install --python .venv/bin/python "pytest>=7.0"` (the venv is uv-made, no pip). Run `.venv/bin/python -m pytest -q`: 677 pass, 8 fail, identical with the old and new `config.pi.yaml`, so not caused by today's config sync. The 8 look like tests left behind by later code: `test_crt_cycle.py` (5, CRT-look names/shader cycling), `test_guide.py` (2, tile now 264×316 not 264×299), `test_channel.py::test_peek_next_does_not_build_a_broadcast_schedule` (1). Not investigated further.
+
 **Next:** (1) plug in the WD drive, finish Pete the Cat into the library and the Sheet per `docs/tangbox-media-library.md`. (`config.pi.yaml` now matches the Pi, Brian's OK 2026-12-21: `assets_dir`, `start_channel: 7` Blocks Universe, LED calls in TV wake/standby; parsed settings verified identical on the Pi. Only comments differ, and the repo's are the newer ones.)
 
 ---
