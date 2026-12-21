@@ -7,9 +7,12 @@ What landed (all in this repo, pushed):
 - **Service fix** (07d8971, 2026-11-29): `tangbox-voice.service` no longer waits on `tangbox.service` (that made a systemd ordering loop); `set-led-state.sh` made executable.
 - **Media tools** (5b3a9b2, 2026-11-27, Tangcito-only): `media-tools/pete-cut-and-label.py` cuts and downscales Pete the Cat to 540p into `/Volumes/WD/Tangbox/PrimeKids/Pete the Cat/_staging`; `shows.json` refreshed; Spanish "La isla de las formas" maps to Shape Island; the player opens an mpv control socket at `/tmp/mpv.sock`; two Flirc remote backups saved in `docs/`.
 
-**Not checked today:** whether the voice bridge is running on the Pi, whether Pete the Cat left `_staging` for the library (and the Google Sheet, per `docs/tangbox-media-library.md`), and whether the 2026-09-14 POWER-button finding below was ever fixed.
+**Checked over SSH, 2026-12-21 (read-only):**
+- Pi up 3 weeks 4 days; `tangbox` and `tangbox-voice` both active, voice enabled at boot, Sinric Pro WebSocket ping/pong every 5 min (~178 ms).
+- POWER button: not a bug. It is `standby` by design (see 2026-09-14 below). The value is right on the Pi, but the live `~/TangBox/config.yaml` still carries the old pre-reversal comment above `power_button` (comment-only drift vs `config.pi.yaml`; still not synced).
+- Pete the Cat: not in the Pi library (`/media/tangbox`, no match). The staging drive `/Volumes/WD` is not mounted on Tangcito, so the cut files could not be seen. Google Sheet not checked.
 
-**Next:** on Brian's say-so, SSH to the Pi and confirm `tangbox-voice` is active and the POWER button shuts down cleanly.
+**Next:** (1) plug in the WD drive, finish Pete the Cat into the library and the Sheet per `docs/tangbox-media-library.md`; (2) on Brian's OK, copy the `power_button` comment from `config.pi.yaml` to the Pi's live config.
 
 ---
 
