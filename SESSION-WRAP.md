@@ -12,7 +12,7 @@ What landed (all in this repo, pushed):
 - POWER button: not a bug. It is `standby` by design (see 2026-09-14 below). The value is right on the Pi, but the live `~/TangBox/config.yaml` carried the old pre-reversal comment above `power_button`. FIXED same day (Brian's OK): only those two comment blocks replaced with `config.pi.yaml`'s wording; parsed settings identical before/after; backup `~/TangBox/config.yaml.bak-2026-12-21`; services still active. Other live-vs-repo differences left alone on purpose (live has `assets_dir`, `start_channel: 7`, LED calls in the TV wake/standby commands, older Numberblocks comment).
 - Pete the Cat: not in the Pi library (`/media/tangbox`, no match). The staging drive `/Volumes/WD` is not mounted on Tangcito, so the cut files could not be seen. Google Sheet not checked.
 
-**Next:** (1) plug in the WD drive, finish Pete the Cat into the library and the Sheet per `docs/tangbox-media-library.md`; (2) decide whether `config.pi.yaml` should pick up the live `start_channel: 7` and LED commands (the repo copy is behind the Pi there).
+**Next:** (1) plug in the WD drive, finish Pete the Cat into the library and the Sheet per `docs/tangbox-media-library.md`. (`config.pi.yaml` now matches the Pi, Brian's OK 2026-12-21: `assets_dir`, `start_channel: 7` Blocks Universe, LED calls in TV wake/standby; parsed settings verified identical on the Pi. Only comments differ, and the repo's are the newer ones.)
 
 ---
 

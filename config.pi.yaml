@@ -44,6 +44,7 @@
 #
 # Lineup and per-show curation live in the spreadsheet:
 # https://docs.google.com/spreadsheets/d/1fb_Xrny0GPkuBbcgE3VtzWoS1DsKUzRlx3RdoxrERIw/edit
+assets_dir: /home/brian/TangBox/nostalgiabox/assets
 channels:
   # EVERY channel excludes underscore folders. The library keeps working space
   # beside the finished episodes - _staging (downloads), _split and _reenc (cut
@@ -389,10 +390,10 @@ tune_in: broadcast
 weighted_replay: true
 
 
-start_channel: 4         # what it powers on to. Was 2 (PBS Pequeños); kept
-                         # pointing at PBS Pequeños when Aprende/Ejercicio moved
-                         # to the front of the dial 2026-09-03, rather than
-                         # silently changing the boot channel as a side effect.
+start_channel: 7         # what it powers on to: Blocks Universe. Set on the Pi
+                         # by 2026-10-26 and copied back here 2026-12-21. Before
+                         # that it was 4 (PBS Pequeños, which was 2 until the
+                         # 2026-09-03 reorder).
 
 # --- Sign-on ------------------------------------------------------------------
 # How a TV station used to start the broadcast day: colour bars with the 1 kHz
@@ -635,7 +636,7 @@ sign_off_seconds: 4.0
 # ⚠️ UNVERIFIED ON THIS HARDWARE. Sending 'as' is proven on the Samsung;
 # 'standby 0' is the same mechanism but nobody has run it. Check it the first
 # time the box is shut down from the remote, and set this to [] if it misbehaves.
-tv_standby_command: ["sh", "-c", "echo 'standby 0' | cec-client -s -d 1 -o TangBox"]
+tv_standby_command: ["sh", "-c", "/home/brian/TangBox/scripts/set-led-state.sh standby; echo 'standby 0' | cec-client -s -d 1 -o TangBox"]
 
 # Run when the box comes back ON - waking from standby, and at start-up.
 #
@@ -661,7 +662,7 @@ tv_standby_command: ["sh", "-c", "echo 'standby 0' | cec-client -s -d 1 -o TangB
 # kills an in-flight cec-client session. Without the delay the wake command
 # logs "opening a connection to the CEC adapter" and the television never
 # wakes. Proven on the set 2026-08-24: identical command works from a shell.
-tv_wake_command: ["sh", "-c", "sleep 2; echo 'on 0' | cec-client -s -d 1 -o TangBox; echo 'as' | cec-client -s -d 1 -o TangBox"]
+tv_wake_command: ["sh", "-c", "/home/brian/TangBox/scripts/set-led-state.sh on; sleep 2; echo 'on 0' | cec-client -s -d 1 -o TangBox; echo 'as' | cec-client -s -d 1 -o TangBox"]
 
 # --- Commercial breaks --------------------------------------------------------
 # When an episode ends, the station goes to break before the next one starts.
