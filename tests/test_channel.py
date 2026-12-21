@@ -331,12 +331,15 @@ def test_peek_next_on_an_empty_channel_is_none(tmp_path):
     assert channel.peek_next() is None
 
 
-def test_peek_next_does_not_build_a_broadcast_schedule(tmp_path):
-    # Building one probes every file with ffprobe, which is far too slow to do
-    # while somebody is holding a remote.
+def test_peek_next_on_a_broadcast_channel_names_what_is_airing(tmp_path, monkeypatch):
+    # It used to refuse to build the schedule (too slow before durations were
+    # cached), so the guide showed one show and tuning in played another.
+    # Since 2026-09-04 (2a76474) it builds it, and the two must agree.
+    import nostalgiabox.channel as channel_mod
+
+    monkeypatch.setattr(channel_mod.time, "time", lambda: 1_000_000.0)
     channel = _channel(tmp_path, tune_in="broadcast")
-    channel.peek_next()
-    assert channel._broadcast is None
+    assert channel.peek_next() == channel.tune_in().path
 
 
 # --- weighted_replay (flat "shuffle" mode) ------------------------------

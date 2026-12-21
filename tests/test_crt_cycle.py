@@ -70,44 +70,51 @@ def _banner(player):
     return " ".join(player.overlays.values())
 
 
-def test_first_press_steps_up_from_the_configured_look(tmp_path):
+# The box STARTS on HEAVY CRT since 2026-09-04 (f8c6304, START_RUNG = 3), and
+# each press steps UP and wraps: HEAVY -> NONE -> SOFT FRAME -> GLASS & GRAIN
+# (the configured look) -> HEAVY. These tests used to assume the box started
+# on the configured rung.
+
+
+def test_first_press_wraps_from_heavy_to_nothing(tmp_path):
     app, player, _ = build_app(tmp_path)
     app.start()
     send(app, Action.CRT_CYCLE)
-    assert "HEAVY CRT" in _banner(player)
-
-
-def test_cycle_wraps_past_the_top_to_nothing(tmp_path):
-    app, player, _ = build_app(tmp_path)
-    app.start()
-    send(app, Action.CRT_CYCLE)   # HEAVY CRT
-    send(app, Action.CRT_CYCLE)   # wraps
     assert "NONE" in _banner(player)
 
 
-def test_four_presses_return_to_the_configured_look(tmp_path):
+def test_the_configured_look_is_three_presses_away(tmp_path):
+    # Never stranded: the look config.yaml describes is always reachable.
+    app, player, _ = build_app(tmp_path)
+    app.start()
+    for _ in range(3):
+        send(app, Action.CRT_CYCLE)
+    assert "GLASS & GRAIN" in _banner(player)
+
+
+def test_four_presses_return_to_the_starting_look(tmp_path):
     app, player, _ = build_app(tmp_path)
     app.start()
     for _ in range(4):
         send(app, Action.CRT_CYCLE)
-    assert "GLASS & GRAIN" in _banner(player)
+    assert "HEAVY CRT" in _banner(player)
 
 
 def test_cycling_hands_the_player_a_different_shader(tmp_path):
     app, player, _ = build_app(tmp_path)
     app.start()
-    send(app, Action.CRT_CYCLE)
-    heavy = player.crt_shader
-    send(app, Action.CRT_CYCLE)
-    assert heavy is not None
-    assert player.crt_shader != heavy
+    send(app, Action.CRT_CYCLE)   # NONE
+    send(app, Action.CRT_CYCLE)   # SOFT FRAME
+    soft = player.crt_shader
+    send(app, Action.CRT_CYCLE)   # GLASS & GRAIN
+    assert soft is not None
+    assert player.crt_shader != soft
 
 
 def test_the_none_rung_clears_the_shader_entirely(tmp_path):
     app, player, _ = build_app(tmp_path)
     app.start()
-    send(app, Action.CRT_CYCLE)   # HEAVY CRT
-    send(app, Action.CRT_CYCLE)   # NONE
+    send(app, Action.CRT_CYCLE)   # HEAVY CRT -> NONE
     assert player.crt_shader is None
 
 

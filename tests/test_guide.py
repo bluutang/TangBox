@@ -514,17 +514,15 @@ def test_the_page_dots_sit_inside_the_canvas():
 
 
 def test_tiles_leave_room_for_the_dots_rather_than_drawing_over_them():
-    # The dots live in a strip at the bottom that the tiles must not enter,
-    # or a channel name and a dot would be drawn on top of each other.
+    # Since 2026-09-04 (9442fae) the dots run DOWN the centre gutter on an
+    # even-column page instead of along a bottom strip. Either way no dot may
+    # land on a tile, or a channel name and a dot would be drawn over each other.
     ass = guide_ass(SEVENTEEN, cursor=0, ui=_ui())
-    dot_ys = [y for part in _dots(ass) for _, y in _positions(part)]
-    tile_ys = [
-        y
-        for part in ass.split("\n")
-        if " b " not in part
-        for _, y in _positions(part)
-    ]
-    assert min(dot_ys) > max(tile_ys)
+    dot_xs = [x for part in _dots(ass) for x, _ in _positions(part)]
+    tiles = page_tiles(17, cursor=0)
+    assert dot_xs
+    for x in dot_xs:
+        assert not any(t.x <= x <= t.x + t.w for t in tiles), x
 
 
 # --------------------------------------------------------------------------
@@ -548,15 +546,16 @@ def test_page_tiles_carries_the_lineup_index_not_the_position_on_the_page():
     assert page_tiles(17, cursor=8)[0].index == 8
 
 
-def test_a_tile_is_264_by_299_on_a_four_by_two_page():
+def test_a_tile_is_264_by_316_on_a_four_by_two_page():
     """Width is capped by the slot at four across; height grew with the margin.
 
-    Was 264x288. The vertical margin was tightened from 0.06 to 0.045 because
-    HEIGHT is what limits the picture - the tile is as wide as its 4:3 picture,
-    and that picture is sized off the height left after the text band.
+    Was 264x288, then 264x299 when the vertical margin was tightened from 0.06
+    to 0.045 (HEIGHT is what limits the picture). Then 264x316 on 2026-09-04
+    (9442fae): with the page dots moved into the centre gutter, the bottom
+    strip they used to reserve went back to the tiles.
     """
     tile = page_tiles(17, cursor=0)[0]
-    assert (round(tile.w), round(tile.h)) == (264, 299)
+    assert (round(tile.w), round(tile.h)) == (264, 316)
 
 
 def test_an_empty_lineup_has_no_tiles():

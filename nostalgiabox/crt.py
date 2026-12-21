@@ -124,8 +124,9 @@ _HEAVY_CRT = CrtConfig(
 #: that stopped being the configured rung the old name actively lied.
 #:
 #: 3 = HEAVY CRT, made the default on Brian's call after living with the box.
-#: The configured look (GLASS & GRAIN, rung 2) is still one press DOWN on the
-#: INPUT button, so nothing is stranded.
+#: The configured look (GLASS & GRAIN, rung 2) is still reachable: INPUT only
+#: steps UP and wraps, so it is three presses away (HEAVY -> NONE -> SOFT FRAME
+#: -> GLASS & GRAIN). Nothing is stranded.
 START_RUNG = 3
 
 
@@ -133,7 +134,7 @@ def crt_ladder(configured: CrtConfig) -> tuple[CrtPreset, ...]:
     """The looks the INPUT button steps through, gentlest first.
 
     The configured look is a rung in its own right rather than merely the
-    starting point, so it is always one press away. Being stranded on a look
+    starting point, so it is always reachable by cycling. Being stranded on a look
     you cannot get back from without restarting the box would make the feature
     worse than useless on a sofa.
     """
